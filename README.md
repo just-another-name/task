@@ -29,3 +29,30 @@ php artisan migrate
 php artisan serve
 ```
 Проект будет доступен на `http://localhost:8000`.
+
+## Тестирование
+
+### 1. Создание задачи
+```
+curl -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d "{\"title\":\"Новая задача\",\"description\":\"Описание задачи\",\"status\":\"pending\"}"
+curl -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d "{\"title\":\"Выполняемая задача\",\"description\":\"Ещё одно описание\",\"status\":\"in_progress\"}"
+```
+
+### 2. Просмотр списка задач
+```
+curl http://127.0.0.1:8000/tasks
+```
+
+### 3. Просмотр одной задачи
+```
+curl http://127.0.0.1:8000/tasks/1
+```
+
+### 4. Обновление задачи
+```
+curl -X PUT http://127.0.0.1:8000/tasks/1 -H "Content-Type: application/json" -d "{\"title\":\"Выполненная задача\",\"status\":\"done\"}"
+```
+
+### 5. Удаление задачи
+```
+curl -X DELETE http://127.0.0.1:8000/tasks/2```
